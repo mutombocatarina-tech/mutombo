@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Camisetas</title>
+    <style>
+    
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        ba
+        .card {
+            background: white;
+            max-width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .preview {
+            width: 100%;
+            height: 250px;
+            background: blue;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        h1 { margin: 10px 0; font-size: 24px; }
+        .preco {
+            font-size: 26px;
+            color: #e63946;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #1ebe5d; }
+        .cores {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .cor {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ddd;
+        }
+        .cor.ativa { border: 2px solid #111; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Camiseta Básica</h1>
+        <div class="preview" id="preview"></div>
+        <p>Algodão 100% - Confortável</p>
+        <div class="preco">AOA 5.500,00</div>
+
+        <p><b>Cor: <span id="nomeCor">Preta</span></b></p>
+        <div class="cores">
+            <div class="cor ativa" style}="background:#000" onclick="mudarCor('#000','Preta')"></div>
+            <div class="cor" style="background:#1e40af" onclick="mudarCor('#1e40af','Azul')"></div>
+            <div class="cor" style="background:#fff;border:1px solid #999" onclick="mudarCor('#fff','Branca')"></div>
+            <div class="cor" style="background:#facc15" onclick="mudarCor('#facc15','Amarela')"></div>
+        </div>
+
+        <select id="tamanho">
+            <option value="">Escolha o tamanho</option>
+            <option value="P">P</option>
+            <option value="M">M</option>
+            <option value="G">G</option>
+            <option value="GG">GG</option>
+        </select>
+
+        <button onclick="comprar()"><a href="Bi.html"target _blank>Comprar no WhatsApp</button>
+    </div>
+
+    <script>
+        let corAtual = 'Preta';
+        
+        function mudarCor(hex, nome) {
+            document.getElementById('preview').style.background = hex;
+            document.getElementById('nomeCor').innerText = nome;
+            corAtual = nome;
+            document.querySelectorAll('.cor').forEach(c => c.classList.remove('ativa'));
+            event.target.classList.add('ativa');
+        }
+
+        function comprar() {
+            let tamanho = document.getElementById('tamanho').value;
+            if(tamanho === '') {
+                alert('Escolhe um tamanho primeiro!');
+                return;
+            }
+            let numero = '244900000000'; // TROCA AQUI PELO TEU NÚMERO
+            let msg = `Olá! Quero comprar: 1x Camiseta ${corAtual}, Tamanho ${tamanho}. Valor: AOA 5.500,00`;
+            window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moranguete Tees - Catálogo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            
+            
+        }
+        h1 { text-align: center; margin-bottom: 30px; }
+       .grade {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+       .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+       .preview {
+            width: 100%;
+            height: 220px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+       .preco {
+            font-size: 22px;
+            color: #e63946;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        select, button, input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            clear: ;
+        }
+        button:hover { background: #1ebe5d; }
+       .cores {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+       .cor {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ddd;
+        }
+       .cor.ativa { border: 2px solid #111; transform: scale(1.1); }
+       .qtd-box { display: flex; gap: 8px; align-items: center; }
+       .qtd-box input { text-align: center; }
+       .qtd-box button { width: 40px; background: #111; }
+    </style>
+</head>
+<body>
+  
+    <h1">Moranguete Tees - Catálogo</h1>
+    <div class="grade" id="grade"></div>
+   <img src="/IMAG.JPG/
+   " alt="" >
+    <script>
+        const numeroWhatsApp = '244900000000'; // TROCA AQUI PELO TEU NÚMERO
+
+        const produtos = [
+            { id: 1, nome: 'Camiseta Básica', preco: 5500, corPadrao: '#000', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#1e40af', nome:'Azul'},
+                {hex:'#fff', nome:'Branca'}, {hex:'#facc15', nome:'Amarela'}
+            ]},
+            { id: 2, nome: 'Camiseta Oversized', preco: 7500, corPadrao: '#1e40af', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#1e40af', nome:'Azul'},
+                {hex:'#16a34a', nome:'Verde'}, {hex:'#dc2626', nome:'Vermelha'}
+            ]},
+            { id: 3, nome: 'Camiseta Gola V', preco: 6000, corPadrao: '#fff', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#fff', nome:'Branca'},
+                {hex:'#f97316', nome:'Laranja'}, {hex:'#7c3aed', nome:'Roxa'}
+            ]},
+            { id: 4, nome: 'Camiseta Manga Longa', preco: 8500, corPadrao: '#facc15', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#1e40af', nome:'Azul'},
+                {hex:'#facc15', nome:'Amarela'}, {hex:'#6b7280', nome:'Cinza'}
+            ]},
+            { id: 5, nome: 'Camiseta Estampada', preco: 9500, corPadrao: '#000', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#fff', nome:'Branca'}
+            ]},
+            { id: 6, nome: 'Camiseta Polo', preco: 12000, corPadrao: '#1e40af', cores: [
+                {hex:'#000', nome:'Preta'}, {hex:'#1e40af', nome:'Azul'},
+                {hex:'#fff', nome:'Branca'}, {hex:'#dc2626', nome:'Vermelha'}
+            ]}
+        ];
+
+        const grade = document.getElementById('grade');
+
+        produtos.forEach(p => {
+            let card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <h3>${p.nome}</h3>
+                <div class="preview" id="preview-${p.id}" style="background:${p.corPadrao}"></div>
+                <div class="preco">AOA ${p.preco.toLocaleString('pt-AO')},00</div>
+                <p><b>Cor: <span id="nomeCor-${p.id}">${p.cores[0].nome}</span></b></p>
+                <div class="cores">
+                    ${p.cores.map((c,i) => `
+                        <div class="cor ${i===0?'ativa':''}"
+                             style="background:${c.hex}; ${c.hex==='#fff'?'border:1px solid #999':''}"
+                             onclick="mudarCor(${p.id}, '${c.hex}', '${c.nome}', this)">
+                        </div>
+                    `).join('')}
+                </div>
+                <select id="tamanho-${p.id}">
+                    <option value="">Tamanho</option>
+                    <option value="P">P</option>
+                    <option value="M">M</option>
+                    <option value="G">G</option>
+                    <option value="GG">GG</option>
+                </select>
+                <div class="qtd-box">
+                    <button onclick="mudarQtd(${p.id}, -1)">-</button>
+                    <input type="number" id="qtd-${p.id}" value="1" min="1">
+                    <button onclick="mudarQtd(${p.id}, 1)">+</button>
+                </div>
+                <button onclick="comprar(${p.id})">Pedir no WhatsApp</button>
+            `;
+            grade.appendChild(card);
+            p.corSelecionada = p.cores[0].nome;
+        });
+
+        function mudarCor(id, hex, nome, el) {
+            document.getElementById(`preview-${id}`).style.background = hex;
+            document.getElementById(`nomeCor-${id}`).innerText = nome;
+            produtos.find(p=>p.id===id).corSelecionada = nome;
+            el.parentElement.querySelectorAll('.cor').forEach(c => c.classList.remove('ativa'));
+            el.classList.add('ativa');
+        }
+
+        function mudarQtd(id, delta) {
+            let input = document.getElementById(`qtd-${id}`);
+            let novaQtd = parseInt(input.value) + delta;
+            if(novaQtd >= 1) input.value = novaQtd;
+        }
+
+        function comprar(id) {
+            let produto = produtos.find(p=>p.id===id);
+            let tamanho = document.getElementById(`tamanho-${id}`).value;
+            let qtd = document.getElementById(`qtd-${id}`).value;
+
+            if(tamanho === '') {
+                alert('Escolhe um tamanho primeiro!');
+                return;
+            }
+
+            let total = produto.preco * qtd;
+            let msg = `Olá! Quero comprar:\n\n${qtd}x ${produto.nome} ${produto.corSelecionada}\nTamanho: ${tamanho}\nTotal: AOA ${total.toLocaleString('pt-AO')},00`;
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
